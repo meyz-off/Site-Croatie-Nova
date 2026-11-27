@@ -9,18 +9,6 @@ if (navToggle && mainNav) {
   });
 }
 
-const stats = {
-  statMembres: 'XX',
-  statVilles: 'X',
-  statClaims: 'XXX',
-  statPower: 'XXX'
-};
-
-Object.entries(stats).forEach(([id, value]) => {
-  const el = document.getElementById(id);
-  if (el) el.textContent = value;
-});
-
 const copyBtn = document.getElementById('copyIpBtn');
 const ipText = document.getElementById('serverIp');
 
