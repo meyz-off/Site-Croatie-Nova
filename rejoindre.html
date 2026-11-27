@@ -31,6 +31,8 @@
         <a href="index.html">Accueil</a>
         <a href="histoire.html">Histoire</a>
         <a href="gouvernement.html">Gouvernement</a>
+        <a href="membres.html">Membres</a>
+        <a href="galerie.html">Galerie</a>
         <a href="actualites.html">Actualités</a>
         <a href="rejoindre.html" class="nav-cta active">Nous rejoindre</a>
       </nav>
@@ -54,30 +56,45 @@
       </div>
     </section>
 
+    <div class="checker-divider" aria-hidden="true"></div>
+
     <section class="section">
       <div class="container">
 
+        <div class="connect-band">
+          <div>
+            <h2>🎮 Serveur : Nova</h2>
+            <p>La Croatie est implantée sur le serveur Nova de NationsGlory. Le jeu passe par le launcher officiel.</p>
+            <div class="ip-chip">
+              <code id="serverIp">nationsglory.fr</code>
+              <button class="copy-btn" id="copyIpBtn" type="button">Copier</button>
+            </div>
+          </div>
+          <a href="https://nationsglory.fr" target="_blank" rel="noopener" class="btn btn-light">Télécharger le launcher</a>
+        </div>
+
         <div class="section-head">
+          <span class="eyebrow">Parcours</span>
           <h2>Comment ça se passe ?</h2>
           <p>Quatre étapes simples pour devenir citoyen.</p>
         </div>
         <div class="steps">
-          <div class="step">
+          <div class="step reveal">
             <span class="step-num">1</span>
             <h3>Télécharge le launcher</h3>
-            <p>Rends-toi sur <a href="https://nationsglory.fr" target="_blank" rel="noopener">nationsglory.fr</a> pour télécharger le launcher officiel et créer ton compte.</p>
+            <p>Rends-toi sur <a href="https://nationsglory.fr" target="_blank" rel="noopener">nationsglory.fr</a> pour télécharger le launcher officiel et créer ton compte Recube.</p>
           </div>
-          <div class="step">
+          <div class="step reveal">
             <span class="step-num">2</span>
             <h3>Rejoins le serveur Nova</h3>
             <p>Connecte-toi et choisis le serveur Nova, là où la Croatie est implantée.</p>
           </div>
-          <div class="step">
+          <div class="step reveal">
             <span class="step-num">3</span>
             <h3>Postule sur notre Discord</h3>
-            <p>Présente-toi brièvement sur le Discord de la nation : ton pseudo, ton expérience et ce que tu cherches.</p>
+            <p>Présente-toi sur le Discord de la nation : ton pseudo, ton expérience et ce que tu cherches.</p>
           </div>
-          <div class="step">
+          <div class="step reveal">
             <span class="step-num">4</span>
             <h3>Deviens citoyen</h3>
             <p>Après validation par le gouvernement, tu recevras ton rôle, tes missions et ta place dans la nation.</p>
@@ -89,21 +106,22 @@
     <section class="section section-alt">
       <div class="container">
         <div class="section-head">
+          <span class="eyebrow">Profils recherchés</span>
           <h2>Qui recherchons-nous ?</h2>
           <p>Tous les profils sont bienvenus, avec ou sans expérience.</p>
         </div>
         <div class="grid-3">
-          <article class="card">
+          <article class="card reveal">
             <div class="card-icon">🧱</div>
             <h3>Bâtisseurs</h3>
             <p>Participe aux grands chantiers des villes et laisse ta trace dans le paysage croate.</p>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <div class="card-icon">🌾</div>
             <h3>Économie &amp; farms</h3>
             <p>Fermes à rendement, commerce et ressources : fais tourner l'économie de la nation.</p>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <div class="card-icon">⚔️</div>
             <h3>Soldats</h3>
             <p>Intègre la milice pour défendre le territoire et participer aux conflits de la nation.</p>
@@ -113,18 +131,60 @@
     </section>
 
     <section class="section">
+      <div class="container narrow">
+        <div class="section-head">
+          <span class="eyebrow">FAQ</span>
+          <h2>Questions fréquentes</h2>
+          <p>Tout ce que les futures recrues veulent savoir avant de rejoindre.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>Faut-il avoir de l'expérience sur NationsGlory ?</summary>
+            <div class="faq-body">
+              Non. Nous accompagnons chaque nouveau venu : explication des mécaniques du serveur, des commandes et des règles de la nation. La motivation compte plus que le niveau.
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Quelles sont les conditions pour rejoindre ?</summary>
+            <div class="faq-body">
+              Être actif régulièrement, respecter les membres et les règles de la nation, et venir avec une bonne attitude. Un passage sur notre Discord suffit pour postuler.
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Que puis-je faire dans la nation ?</summary>
+            <div class="faq-body">
+              Tout dépend de tes envies : construire, farmer, commercer, combattre, diplomatier ou t'impliquer en politique. Chaque profil trouve sa place et peut évoluer vers un poste au gouvernement.
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Avez-vous des alliances avec d'autres nations ?</summary>
+            <div class="faq-body">
+              Oui, la Croatie entretient des relations diplomatiques sur Nova. Les alliances sont gérées par le gouvernement et peuvent évoluer au fil du temps.
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Comment être informé des événements ?</summary>
+            <div class="faq-body">
+              Tous les événements et annonces sont publiés sur notre Discord, et les grandes nouvelles aussi sur ce site dans la section Actualités.
+            </div>
+          </details>
+        </div>
+        <p class="note">Réponses d'exemple : adaptez-les aux vraies règles de la nation.</p>
+      </div>
+    </section>
+
+    <section class="values-band">
       <div class="container">
-        <div class="contact-card">
+        <div class="contact-card" style="box-shadow:var(--shadow-lg);">
           <h2>Prêt à nous rejoindre ?</h2>
           <p>
             Rejoins notre Discord pour postuler et poser toutes tes questions.
             Nous répondons généralement rapidement.
           </p>
           <div class="contact-actions">
-            <a class="btn btn-primary" href="#" id="discordLink">Lien Discord (à insérer)</a>
-            <a class="btn btn-ghost" href="https://nationsglory.fr" target="_blank" rel="noopener">Site NationsGlory</a>
+            <a class="btn btn-discord" href="https://discord.gg/BUdNMPRcxk" target="_blank" rel="noopener">💬 Rejoindre le Discord</a>
+            <a class="btn btn-blue" href="https://nationsglory.fr" target="_blank" rel="noopener">Site NationsGlory</a>
           </div>
-          <p class="note">Remplacez le lien Discord par celui de votre serveur, ainsi que les coordonnées si besoin.</p>
         </div>
       </div>
     </section>
@@ -141,6 +201,8 @@
         <a href="index.html">Accueil</a>
         <a href="histoire.html">Histoire</a>
         <a href="gouvernement.html">Gouvernement</a>
+        <a href="membres.html">Membres</a>
+        <a href="galerie.html">Galerie</a>
         <a href="actualites.html">Actualités</a>
         <a href="rejoindre.html">Nous rejoindre</a>
       </nav>
