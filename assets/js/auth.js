@@ -95,6 +95,9 @@ async function register(pseudo, password) {
       }
       throw new Error(error.message);
     }
+    if (data && data.user && !data.session) {
+      throw new Error('Compte créé, mais le serveur demande une confirmation par email. Dans Supabase : Authentication → Sign In / Providers → Email → désactive "Confirm email" → Save, puis connecte-toi.');
+    }
     return clean;
   }
 
