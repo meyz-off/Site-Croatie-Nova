@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Connexion et inscription — Croatie, NationsGlory serveur Nova.">
+  <title>Connexion — Croatie · NationsGlory Nova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+
+  <div class="flag-bar">
+    <span></span><span></span><span></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-shield" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>Croatie</strong>
+          <small>NationsGlory · Nova</small>
+        </span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">← Retour au site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <p class="hero-kicker">Espace membre</p>
+        <h1>Connexion</h1>
+        <p class="hero-lead">Crée ton compte avec ton pseudo en jeu et rejoins l'espace membre de la Croatie.</p>
+      </div>
+    </section>
+
+    <div class="checker-divider" aria-hidden="true"></div>
+
+    <section class="section">
+      <div class="container auth-container">
+
+        <div id="authTabsBox">
+          <div class="auth-tabs" role="tablist">
+            <button class="auth-tab active" id="tabLogin" type="button">Connexion</button>
+            <button class="auth-tab" id="tabRegister" type="button">S'inscrire</button>
+          </div>
+
+          <div class="admin-box" id="loginBox">
+            <form id="loginForm">
+              <div class="field">
+                <label for="loginPseudo">Pseudo en jeu</label>
+                <input type="text" id="loginPseudo" autocomplete="username" required>
+              </div>
+              <div class="field">
+                <label for="loginPassword">Mot de passe</label>
+                <input type="password" id="loginPassword" autocomplete="current-password" required>
+              </div>
+              <p class="form-error" id="loginError" hidden></p>
+              <button type="submit" class="btn btn-primary">Se connecter</button>
+            </form>
+          </div>
+
+          <div class="admin-box" id="registerBox" hidden>
+            <form id="registerForm">
+              <div class="field">
+                <label for="regPseudo">Pseudo en jeu</label>
+                <input type="text" id="regPseudo" autocomplete="username" minlength="3" required>
+              </div>
+              <div class="field">
+                <label for="regPassword">Mot de passe (6 caractères minimum)</label>
+                <input type="password" id="regPassword" autocomplete="new-password" minlength="6" required>
+              </div>
+              <div class="field">
+                <label for="regPassword2">Confirmer le mot de passe</label>
+                <input type="password" id="regPassword2" autocomplete="new-password" minlength="6" required>
+              </div>
+              <p class="form-error" id="registerError" hidden></p>
+              <button type="submit" class="btn btn-primary">Créer mon compte</button>
+            </form>
+          </div>
+        </div>
+
+        <div id="profileBox" hidden>
+          <div class="admin-box">
+            <div class="admin-profile">
+              <div class="avatar" id="profileAvatar">👤</div>
+              <div>
+                <h2 id="profilePseudo">—</h2>
+                <p class="muted" id="profileRole">—</p>
+              </div>
+              <div class="admin-profile-actions">
+                <button class="btn btn-blue" id="logoutBtn" type="button">Se déconnecter</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-box" id="publishBox" hidden>
+            <h2>📰 Gestion des actualités</h2>
+            <p class="muted">En tant que dirigeant, tu peux publier et supprimer les actualités du site.</p>
+            <p style="margin-top:1rem;">
+              <a href="admin.html" class="btn btn-primary">Ouvrir la gestion des actualités</a>
+            </p>
+          </div>
+
+          <div class="admin-box">
+            <h2>🔑 Changer de mot de passe</h2>
+            <form id="passwordForm">
+              <div class="field">
+                <label for="oldPassword">Mot de passe actuel</label>
+                <input type="password" id="oldPassword" autocomplete="current-password" required>
+              </div>
+              <div class="field">
+                <label for="newPassword">Nouveau mot de passe (6 caractères minimum)</label>
+                <input type="password" id="newPassword" autocomplete="new-password" minlength="6" required>
+              </div>
+              <p class="form-error" id="passwordError" hidden></p>
+              <p class="form-ok" id="passwordOk" hidden></p>
+              <button type="submit" class="btn btn-blue">Mettre à jour</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">🇭🇷 Croatie — NationsGlory</p>
+        <p class="footer-note">Espace membre. Non affilié à NationsGlory ni à Mojang.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/connexion.js"></script>
+</body>
+</html>

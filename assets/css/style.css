@@ -1346,3 +1346,66 @@ h3 {
   padding: 0.1rem 0.4rem;
   font-size: 0.85em;
 }
+
+.auth-slot {
+  display: flex;
+  align-items: center;
+}
+
+.auth-btn {
+  padding: 0.55rem 1.2rem;
+  font-size: 0.88rem;
+}
+
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--white);
+  background: var(--blue);
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  transition: background 0.15s ease;
+}
+
+.user-chip:hover {
+  background: var(--red);
+}
+
+.auth-container {
+  width: min(560px, 92%);
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.auth-tab {
+  flex: 1;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--muted);
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.auth-tab:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.auth-tab.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+}
