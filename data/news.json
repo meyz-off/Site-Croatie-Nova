@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "tag": "Chantier",
+    "date": "Exemple",
+    "title": "Un grand chantier lancé au cœur du pays",
+    "text": "Le ministère des Travaux a officiellement lancé la construction du nouveau centre-ville. Les citoyens bâtisseurs sont invités à se signaler pour rejoindre l'équipe du chantier. Récompenses prévues pour les participants les plus actifs."
+  },
+  {
+    "id": 2,
+    "tag": "Diplomatie",
+    "date": "Exemple",
+    "title": "Un nouvel accord commercial signé",
+    "text": "La Croatie a conclu un accord d'échange de ressources avec une nation voisine. Ce partenariat renforce l'économie du pays et ouvre de nouvelles opportunités pour nos commerçants."
+  },
+  {
+    "id": 3,
+    "tag": "Recrutement",
+    "date": "Exemple",
+    "title": "La Croatie ouvre ses portes",
+    "text": "La nation recherche de nouveaux citoyens : bâtisseurs, fermiers, soldats et commerçants. Aucun niveau minimum requis, la motivation prime. Postulez via notre Discord."
+  }
+]

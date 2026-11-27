@@ -1216,3 +1216,133 @@ h3 {
     align-items: flex-start;
   }
 }
+
+.admin-box {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.4rem;
+}
+
+.admin-box h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.7rem;
+}
+
+.admin-box form {
+  margin-top: 1rem;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.88rem;
+  margin-bottom: 0.35rem;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  transition: border-color 0.15s ease;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.form-error {
+  color: var(--red-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+
+.form-ok {
+  color: #137a3c;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+  flex-wrap: wrap;
+}
+
+.admin-profile-actions {
+  margin-left: auto;
+}
+
+.admin-news-list {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.admin-news-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+}
+
+.admin-news-item strong {
+  margin-left: 0.4rem;
+}
+
+.btn-danger {
+  background: var(--white);
+  color: var(--red);
+  border: 1.5px solid var(--red);
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+}
+
+.btn-danger:hover {
+  background: var(--red);
+  color: var(--white);
+}
+
+.admin-help {
+  background: var(--paper-alt);
+}
+
+.admin-help ol {
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.94rem;
+  margin-top: 0.8rem;
+}
+
+.admin-help code {
+  background: #e8ebf6;
+  border-radius: 6px;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.85em;
+}
