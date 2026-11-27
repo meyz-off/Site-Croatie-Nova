@@ -5,11 +5,36 @@ const WHITELIST = {
 
 const ACCOUNTS_KEY = 'croatie_accounts_v1';
 const SESSION_KEY = 'croatie_session_v1';
+const PSEUDO_EMAIL_DOMAIN = '@croatie-ng.site';
+
+function supabaseReady() {
+  return Boolean(
+    typeof window.SUPABASE_URL === 'string' && window.SUPABASE_URL &&
+    typeof window.SUPABASE_ANON_KEY === 'string' && window.SUPABASE_ANON_KEY &&
+    window.supabase && typeof window.supabase.createClient === 'function'
+  );
+}
+
+function sb() {
+  if (!supabaseReady()) throw new Error('Serveur non configuré.');
+  if (!window._sbClient) {
+    window._sbClient = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+  }
+  return window._sbClient;
+}
 
 function escapeHtml(str) {
   const div = document.createElement('div');
   div.textContent = str;
   return div.innerHTML;
+}
+
+function roleFor(pseudo) {
+  return pseudo ? (WHITELIST[pseudo.toLowerCase()] || 'Citoyen') : null;
+}
+
+function canPublishFor(pseudo) {
+  return Boolean(pseudo && WHITELIST[pseudo.toLowerCase()]);
 }
 
 async function hashPassword(pseudo, password) {
@@ -30,27 +55,49 @@ function saveAccounts(accounts) {
   localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
 }
 
-function currentUser() {
+async function currentUser() {
+  if (supabaseReady()) {
+    const { data } = await sb().auth.getUser();
+    return data && data.user ? (data.user.user_metadata && data.user.user_metadata.pseudo) || null : null;
+  }
   const key = localStorage.getItem(SESSION_KEY);
   if (!key) return null;
   const accounts = loadAccounts();
   return accounts[key] ? accounts[key].pseudo : null;
 }
 
-function currentRole() {
-  const pseudo = currentUser();
-  return pseudo ? (WHITELIST[pseudo.toLowerCase()] || 'Citoyen') : null;
+async function currentRole() {
+  return roleFor(await currentUser());
 }
 
-function canPublish() {
-  const pseudo = currentUser();
-  return Boolean(pseudo && WHITELIST[pseudo.toLowerCase()]);
+async function canPublish() {
+  return canPublishFor(await currentUser());
+}
+
+function pseudoToEmail(pseudo) {
+  return pseudo.trim().toLowerCase() + PSEUDO_EMAIL_DOMAIN;
 }
 
 async function register(pseudo, password) {
   const clean = pseudo.trim();
   if (clean.length < 3) throw new Error('Le pseudo doit faire au moins 3 caractères.');
   if (password.length < 6) throw new Error('Le mot de passe doit faire au moins 6 caractères.');
+
+  if (supabaseReady()) {
+    const { data, error } = await sb().auth.signUp({
+      email: pseudoToEmail(clean),
+      password,
+      options: { data: { pseudo: clean } }
+    });
+    if (error) {
+      if (/already registered/i.test(error.message)) {
+        throw new Error('Ce pseudo est déjà inscrit. Connecte-toi plutôt.');
+      }
+      throw new Error(error.message);
+    }
+    return clean;
+  }
+
   const accounts = loadAccounts();
   const key = clean.toLowerCase();
   if (accounts[key]) throw new Error('Ce pseudo est déjà inscrit.');
@@ -65,7 +112,23 @@ async function register(pseudo, password) {
 }
 
 async function login(pseudo, password) {
-  const key = pseudo.trim().toLowerCase();
+  const clean = pseudo.trim();
+
+  if (supabaseReady()) {
+    const { data, error } = await sb().auth.signInWithPassword({
+      email: pseudoToEmail(clean),
+      password
+    });
+    if (error) {
+      if (/invalid login credentials/i.test(error.message)) {
+        throw new Error('Pseudo ou mot de passe incorrect.');
+      }
+      throw new Error(error.message);
+    }
+    return (data.user && data.user.user_metadata && data.user.user_metadata.pseudo) || clean;
+  }
+
+  const key = clean.toLowerCase();
   const accounts = loadAccounts();
   const account = accounts[key];
   if (!account) throw new Error('Aucun compte avec ce pseudo. Inscris-toi d\u2019abord.');
@@ -76,14 +139,31 @@ async function login(pseudo, password) {
   return account.pseudo;
 }
 
-function logout() {
+async function logout() {
+  if (supabaseReady()) {
+    await sb().auth.signOut();
+    return;
+  }
   localStorage.removeItem(SESSION_KEY);
 }
 
 async function changePassword(oldPassword, newPassword) {
+  if (newPassword.length < 6) throw new Error('Le nouveau mot de passe doit faire au moins 6 caractères.');
+
+  if (supabaseReady()) {
+    const pseudo = await currentUser();
+    const check = await sb().auth.signInWithPassword({
+      email: pseudoToEmail(pseudo || ''),
+      password: oldPassword
+    });
+    if (check.error) throw new Error('Ancien mot de passe incorrect.');
+    const { error } = await sb().auth.updateUser({ password: newPassword });
+    if (error) throw new Error(error.message);
+    return;
+  }
+
   const key = localStorage.getItem(SESSION_KEY);
   if (!key) throw new Error('Tu n\u2019es pas connecté.');
-  if (newPassword.length < 6) throw new Error('Le nouveau mot de passe doit faire au moins 6 caractères.');
   const accounts = loadAccounts();
   const account = accounts[key];
   if (!account) throw new Error('Compte introuvable.');
@@ -94,10 +174,10 @@ async function changePassword(oldPassword, newPassword) {
   saveAccounts(accounts);
 }
 
-function renderAuthSlot() {
+async function renderAuthSlot() {
   const slot = document.getElementById('authSlot');
   if (!slot) return;
-  const pseudo = currentUser();
+  const pseudo = await currentUser();
   if (pseudo) {
     slot.innerHTML = '<a href="connexion.html" class="user-chip" title="Mon profil">👤 ' + escapeHtml(pseudo) + '</a>';
   } else {
@@ -105,4 +185,6 @@ function renderAuthSlot() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', renderAuthSlot);
+document.addEventListener('DOMContentLoaded', () => {
+  renderAuthSlot();
+});

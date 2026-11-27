@@ -11,6 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
 </head>
 <body>
 
@@ -72,7 +74,7 @@
               <div>
                 <h2 id="profilePseudo">—</h2>
                 <p class="muted" id="profileRole">—</p>
-                <p class="muted">Connecté en tant que <span id="profileGithub">—</span> (GitHub)</p>
+                <p class="muted" id="profileGithubLine" hidden>Connecté en tant que <span id="profileGithub">—</span> (GitHub)</p>
               </div>
               <div class="admin-profile-actions">
                 <button class="btn btn-blue" id="logoutBtn" type="button">Se déconnecter</button>
@@ -82,14 +84,15 @@
 
           <div class="admin-box">
             <h2>🔑 Changer de mot de passe</h2>
-            <p class="muted">
-              Ton mot de passe est un jeton GitHub lié à ce dépôt. Pour le changer :
-              crée un nouveau jeton sur GitHub (voir aide en bas de page), colle-le ici, puis supprime l'ancien sur GitHub.
-            </p>
+            <p class="muted">Change ton mot de passe quand tu veux, ici même.</p>
             <form id="passwordForm">
               <div class="field">
-                <label for="newToken">Nouveau mot de passe (jeton GitHub)</label>
-                <input type="password" id="newToken" autocomplete="new-password" required>
+                <label for="oldPasswordAdmin">Mot de passe actuel</label>
+                <input type="password" id="oldPasswordAdmin" autocomplete="current-password" required>
+              </div>
+              <div class="field">
+                <label for="newPasswordAdmin">Nouveau mot de passe (6 caractères minimum)</label>
+                <input type="password" id="newPasswordAdmin" autocomplete="new-password" minlength="6" required>
               </div>
               <p class="form-error" id="passwordError" hidden></p>
               <p class="form-ok" id="passwordOk" hidden></p>
@@ -130,7 +133,7 @@
             <div id="adminNewsList" class="admin-news-list"></div>
           </div>
 
-          <div class="admin-box admin-help">
+          <div class="admin-box admin-help" id="tokenHelpBox" hidden>
             <h2>💡 Aide : créer un jeton GitHub (ton mot de passe)</h2>
             <ol>
               <li>Va sur <strong>github.com/settings/personal-access-tokens/new</strong> (connecté avec ton compte GitHub)</li>

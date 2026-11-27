@@ -11,13 +11,13 @@ function showAuth() {
   el('profileBox').hidden = true;
 }
 
-function showProfile(pseudo) {
+async function showProfile(pseudo) {
   el('profilePseudo').textContent = pseudo;
-  el('profileRole').textContent = currentRole();
-  el('profileAvatar').textContent = canPublish()
+  el('profileRole').textContent = roleFor(pseudo);
+  el('profileAvatar').textContent = canPublishFor(pseudo)
     ? (pseudo.toLowerCase() === 'meyz_' ? 'PM' : '👑')
     : '👤';
-  el('publishBox').hidden = !canPublish();
+  el('publishBox').hidden = !canPublishFor(pseudo);
   el('authTabsBox').hidden = true;
   el('profileBox').hidden = false;
 }
@@ -41,7 +41,7 @@ el('loginForm').addEventListener('submit', async e => {
   setError('loginError', '');
   try {
     const pseudo = await login(el('loginPseudo').value, el('loginPassword').value);
-    showProfile(pseudo);
+    await showProfile(pseudo);
     renderAuthSlot();
   } catch (err) {
     setError('loginError', err.message);
@@ -57,15 +57,15 @@ el('registerForm').addEventListener('submit', async e => {
   }
   try {
     const pseudo = await register(el('regPseudo').value, el('regPassword').value);
-    showProfile(pseudo);
+    await showProfile(pseudo);
     renderAuthSlot();
   } catch (err) {
     setError('registerError', err.message);
   }
 });
 
-el('logoutBtn').addEventListener('click', () => {
-  logout();
+el('logoutBtn').addEventListener('click', async () => {
+  await logout();
   renderAuthSlot();
   showAuth();
 });
@@ -84,9 +84,11 @@ el('passwordForm').addEventListener('submit', async e => {
   }
 });
 
-const pseudo = currentUser();
-if (pseudo) {
-  showProfile(pseudo);
-} else {
-  showAuth();
-}
+(async () => {
+  const pseudo = await currentUser();
+  if (pseudo) {
+    await showProfile(pseudo);
+  } else {
+    showAuth();
+  }
+})();
