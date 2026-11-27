@@ -28,3 +28,7 @@ create policy "Suppression reservee aux dirigeants"
   using (
     (auth.jwt() -> 'raw_user_meta_data' ->> 'pseudo') in ('Meyz_', 'Rafael123soleil')
   );
+
+grant select on table news to anon, authenticated;
+grant insert, delete on table news to authenticated;
+grant usage on sequence news_id_seq to authenticated;
