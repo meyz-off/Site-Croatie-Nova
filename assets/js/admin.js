@@ -1,5 +1,10 @@
 const el = id => document.getElementById(id);
 
+function show(id, visible) {
+  const node = el(id);
+  if (node) node.hidden = !visible;
+}
+
 function setError(id, message) {
   const box = el(id);
   box.textContent = message;
