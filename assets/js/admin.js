@@ -131,36 +131,27 @@ el('logoutBtn').addEventListener('click', () => {
 el('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   setError('loginError', '');
-  const pseudo = el('loginPseudo').value.trim();
+  try {
+    if (typeof supabaseReady !== 'function' || typeof login !== 'function') {
+      setError('loginError', 'Script d’authentification non chargé. Rafraîchis la page (ou attends 2 minutes puis recharge).');
+      return;
+    }
+    const pseudo = el('loginPseudo').value.trim();
 
-  if (supabaseReady()) {
-    try {
+    if (supabaseReady()) {
       const logged = await login(pseudo, el('loginToken').value);
       if (!canPublishFor(logged)) {
         await logout();
-        setError('loginError', 'Ce compte n\u2019est pas autorisé à accéder à l\u2019administration.');
+        setError('loginError', 'Ce compte n’est pas autorisé à accéder à l’administration.');
         return;
       }
-      openPanel({ pseudo: logged, mode: 'supabase' });
-    } catch (err) {
-      setError('loginError', err.message);
+      await openPanel({ pseudo: logged, mode: 'supabase' });
+      return;
     }
-    return;
-  }
 
-  const token = el('loginToken').value.trim();
-  if (!WHITELIST[pseudo.toLowerCase()]) {
-    setError('loginError', 'Ce pseudo n\u2019est pas autorisé à se connecter.');
-    return;
-  }
-  try {
-    const user = await verifyToken(token);
-    localStorage.setItem('ng_admin_pseudo', pseudo);
-    localStorage.setItem('ng_admin_token', token);
-    localStorage.setItem('ng_admin_github', user.login);
-    openPanel({ pseudo, github: user.login, mode: 'token' });
+    setError('loginError', 'Connexion au serveur impossible. Vérifie ta connexion internet et recharge la page.');
   } catch (err) {
-    setError('loginError', err.message);
+    setError('loginError', (err && err.message) ? err.message : 'Erreur inconnue');
   }
 });
 
@@ -216,10 +207,14 @@ el('newsForm').addEventListener('submit', async e => {
 });
 
 (async () => {
-  const admin = await requireAdmin();
-  if (admin) {
-    await openPanel(admin);
-  } else {
-    el('tokenHelpBox').hidden = supabaseReady();
+  try {
+    const admin = await requireAdmin();
+    if (admin) {
+      await openPanel(admin);
+    } else {
+      el('tokenHelpBox').hidden = supabaseReady();
+    }
+  } catch (err) {
+    setError('loginError', 'Erreur au chargement : ' + ((err && err.message) || err));
   }
 })();
