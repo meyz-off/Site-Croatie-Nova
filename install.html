@@ -39,8 +39,8 @@
     <section class="page-hero">
       <div class="container">
         <p class="hero-kicker">Installation</p>
-        <h1>Réparation des comptes</h1>
-        <p class="hero-lead"><strong>Script : RÉPARATION (V5)</strong> — rafraîchis cette page puis appuie bien sur le bouton Copier : ton presse-papiers garde l’ancien script tant que tu n’as pas recopié.</p>
+        <h1>Correctif de publication</h1>
+        <p class="hero-lead"><strong>Script : CORRECTIF FINAL (V6)</strong> — rafraîchis cette page puis appuie bien sur le bouton Copier : ton presse-papiers garde l’ancien script tant que tu n’as pas recopié.</p>
       </div>
     </section>
 
@@ -91,62 +91,34 @@
 
   <script>
     const SQL_SCRIPT = [
-      "-- REPARATION V5 \u2014 \u00e0 coller et ex\u00e9cuter dans l'\u00e9diteur SQL Supabase",
+      "-- POLICIES V6 \u2014 corrige la r\u00e8gle de publication (nom du champ dans le jeton)",
       "",
-      "update auth.users",
-      "set email_confirmed_at = coalesce(email_confirmed_at, now()),",
-      "    confirmation_token = '',",
-      "    email_change = '',",
-      "    email_change_token_new = '',",
-      "    email_change_token_current = '',",
-      "    recovery_token = '',",
-      "    phone_change = '',",
-      "    phone_change_token = '',",
-      "    updated_at = now()",
-      "where email like '%@croatie-ng.site';",
+      "drop policy if exists \"Publication reservee aux dirigeants\" on news;",
+      "drop policy if exists \"Suppression reservee aux dirigeants\" on news;",
       "",
-      "do $fix$",
-      "begin",
-      "  if exists (",
-      "    select 1 from information_schema.columns",
-      "    where table_schema = 'auth' and table_name = 'users' and column_name = 'instance_id'",
-      "  ) then",
-      "    update auth.users",
-      "    set instance_id = '00000000-0000-0000-0000-000000000000'",
-      "    where email like '%@croatie-ng.site' and instance_id is null;",
-      "  end if;",
+      "create policy \"Publication reservee aux dirigeants\"",
+      "  on news for insert",
+      "  with check (",
+      "    coalesce(",
+      "      auth.jwt() -> 'user_metadata' ->> 'pseudo',",
+      "      auth.jwt() -> 'raw_user_meta_data' ->> 'pseudo'",
+      "    ) in ('Meyz_', 'Rafael123soleil')",
+      "  );",
       "",
-      "  if exists (",
-      "    select 1 from information_schema.columns",
-      "    where table_schema = 'auth' and table_name = 'users' and column_name = 'confirmed_at'",
-      "      and is_generated = 'NEVER'",
-      "  ) then",
-      "    update auth.users",
-      "    set confirmed_at = coalesce(confirmed_at, now())",
-      "    where email like '%@croatie-ng.site' and confirmed_at is null;",
-      "  end if;",
-      "end",
-      "$fix$;",
+      "create policy \"Suppression reservee aux dirigeants\"",
+      "  on news for delete",
+      "  using (",
+      "    coalesce(",
+      "      auth.jwt() -> 'user_metadata' ->> 'pseudo',",
+      "      auth.jwt() -> 'raw_user_meta_data' ->> 'pseudo'",
+      "    ) in ('Meyz_', 'Rafael123soleil')",
+      "  );",
       "",
-      "select u.email,",
-      "       u.role,",
-      "       u.aud,",
-      "       u.email_confirmed_at,",
-      "       left(u.encrypted_password, 7) as type_hash,",
-      "       u.banned_until,",
-      "       u.confirmation_token = '' as jetons_vides,",
-      "       case",
-      "         when exists (select 1 from information_schema.columns",
-      "                      where table_schema = 'auth' and table_name = 'users' and column_name = 'instance_id')",
-      "         then u.instance_id::text",
-      "         else '(colonne absente)'",
-      "       end as instance_id,",
-      "       (select count(*) from auth.identities i where i.user_id::text = u.id::text) as nb_identites",
-      "from auth.users u",
-      "where u.email like '%@croatie-ng.site'",
-      "order by u.email;",
+      "grant select on table news to anon, authenticated;",
+      "grant insert, delete on table news to authenticated;",
+      "grant usage on sequence news_id_seq to authenticated;",
       "",
-      "select 'REPARATION V5 OK' as resultat;"
+      "select 'POLICIES V6 OK' as resultat;"
     ].join('\n');
 
     const btn = document.getElementById('copyBtn');
