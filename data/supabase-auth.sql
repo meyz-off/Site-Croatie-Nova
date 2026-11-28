@@ -1,22 +1,20 @@
--- ============================================================
--- Site de la Croatie (Nova) - Systeme de comptes SANS email
--- A coller en UNE SEULE fois dans :
--- https://supabase.com/dashboard/project/oaumspkcxqomregstfen/sql/new
--- ============================================================
+-- INSTALL V3 — Site de la Croatie (Nova)
+-- Verification : a la fin du Run, la case "resultat" doit afficher INSTALL V3 OK
+
+drop function if exists public.register_member(text, text);
 
 create extension if not exists pgcrypto with schema extensions;
 
--- Fonction d'inscription : cree un compte Supabase deja confirme,
--- sans envoyer le moindre email (pas de limite 429 possible).
 create or replace function public.register_member(p_pseudo text, p_password text)
 returns text
 language plpgsql
 security definer
 set search_path = public, extensions, auth
-as $$
+as $fn$
 declare
   v_id uuid;
   v_email text;
+  v_has_provider_id boolean;
 begin
   if p_pseudo !~ '^[A-Za-z0-9_]{3,20}$' then
     raise exception 'PSEUDO_INVALIDE';
@@ -45,28 +43,41 @@ begin
     '', '', '', '', '', '', ''
   ) returning id into v_id;
 
-  insert into auth.identities (
-    id, user_id, identity_data, provider, provider_id, last_sign_in_at, created_at, updated_at
-  ) values (
-    v_id, v_id, v_id::text,
-    jsonb_build_object('sub', v_id::text, 'email', v_email, 'email_verified', true),
-    'email', now(), now(), now()
+  v_has_provider_id := exists (
+    select 1 from information_schema.columns
+    where table_schema = 'auth' and table_name = 'identities' and column_name = 'provider_id'
   );
+
+  if v_has_provider_id then
+    insert into auth.identities (
+      id, user_id, identity_data, provider, provider_id, last_sign_in_at, created_at, updated_at
+    ) values (
+      v_id, v_id,
+      jsonb_build_object('sub', v_id::text, 'email', v_email, 'email_verified', true),
+      'email', v_id::text, now(), now(), now()
+    );
+  else
+    insert into auth.identities (
+      id, user_id, identity_data, provider, last_sign_in_at, created_at, updated_at
+    ) values (
+      v_id, v_id,
+      jsonb_build_object('sub', v_id::text, 'email', v_email, 'email_verified', true),
+      'email', now(), now(), now()
+    );
+  end if;
 
   return v_id::text;
 end;
-$$;
+$fn$;
 
 revoke all on function public.register_member(text, text) from public;
 grant execute on function public.register_member(text, text) to anon, authenticated;
 
--- Nettoyage des anciens comptes de test (domaine interne du site)
 delete from auth.refresh_tokens where user_id::text in (select id::text from auth.users where email like '%@croatie-ng.site');
 delete from auth.sessions where user_id::text in (select id::text from auth.users where email like '%@croatie-ng.site');
 delete from auth.identities where user_id::text in (select id::text from auth.users where email like '%@croatie-ng.site');
 delete from auth.users where email like '%@croatie-ng.site';
 
--- Comptes des deux dirigeants (mots de passe temporaires,
--- a changer ensuite dans la gestion du profil)
 select public.register_member('Meyz_', 'Meyz!Croatie-Nova25');
 select public.register_member('Rafael123soleil', 'Rafael!Croatie-Nova25');
+select 'INSTALL V3 OK' as resultat;
