@@ -200,18 +200,44 @@ h3 {
 .nav-toggle {
   display: none;
   flex-direction: column;
+  justify-content: center;
   gap: 5px;
-  background: none;
-  border: none;
+  width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  flex-shrink: 0;
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
   cursor: pointer;
-  padding: 6px;
+  box-shadow: 0 1px 4px rgba(16, 19, 34, 0.1);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.nav-toggle:hover {
+  border-color: var(--red);
+  background: #fff5f6;
 }
 
 .nav-toggle span {
-  width: 24px;
-  height: 2px;
+  display: block;
+  width: 100%;
+  height: 2.5px;
   background: var(--ink);
   border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
 }
 
 .hero {
@@ -1154,45 +1180,6 @@ h3 {
 }
 
 @media (max-width: 720px) {
-  .nav-toggle {
-    display: flex;
-  }
-
-  .main-nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    background: var(--white);
-    border-bottom: 1px solid var(--line);
-    box-shadow: var(--shadow-lg);
-    padding: 0.5rem 4%;
-    max-height: calc(100vh - 70px);
-    overflow-y: auto;
-  }
-
-  .main-nav.open {
-    display: flex;
-  }
-
-  .main-nav a {
-    padding: 0.9rem 0.2rem;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .main-nav a.active {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .main-nav .nav-cta {
-    margin: 0.8rem 0;
-    text-align: center;
-  }
-
   .grid-3,
   .grid-2,
   .steps,
@@ -1408,4 +1395,123 @@ h3 {
   background: var(--blue);
   border-color: var(--blue);
   color: var(--white);
+}
+
+
+/* ===== Menu mobile (burger) ===== */
+@media (max-width: 860px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .brand-shield {
+    width: 32px;
+    height: 37px;
+  }
+
+  .brand-text strong {
+    font-size: 1.1rem;
+  }
+
+  .brand-text small {
+    font-size: 0.62rem;
+  }
+
+  .auth-btn {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+    padding: 0.4rem 4% 0.9rem;
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
+  }
+
+  .main-nav.open {
+    display: flex;
+    animation: navDrop 0.22s ease;
+  }
+
+  .main-nav a {
+    padding: 0.95rem 0.2rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 1rem;
+  }
+
+  .main-nav a.active {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .main-nav .nav-cta {
+    margin: 0.8rem 0 0.2rem;
+    text-align: center;
+  }
+}
+
+@keyframes navDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== Retour en haut ===== */
+.to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 60;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background 0.15s ease;
+}
+
+.to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.to-top:hover {
+  background: var(--red);
+}
+
+/* ===== Accessibilité & confort ===== */
+:focus-visible {
+  outline: 2.5px solid var(--red);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

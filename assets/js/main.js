@@ -1,11 +1,35 @@
 const navToggle = document.getElementById('navToggle');
 const mainNav = document.getElementById('mainNav');
 
+function setNavOpen(open) {
+  if (!mainNav) return;
+  mainNav.classList.toggle('open', open);
+  if (navToggle) {
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  }
+}
+
+function closeNav() {
+  setNavOpen(false);
+}
+
 if (navToggle && mainNav) {
-  navToggle.addEventListener('click', () => {
-    const isOpen = mainNav.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-    navToggle.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+  navToggle.addEventListener('click', e => {
+    e.stopPropagation();
+    setNavOpen(!mainNav.classList.contains('open'));
+  });
+
+  mainNav.addEventListener('click', e => {
+    if (e.target.closest('a')) closeNav();
+  });
+
+  document.addEventListener('click', e => {
+    if (mainNav.classList.contains('open') && !e.target.closest('.site-header')) closeNav();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeNav();
   });
 }
 
@@ -25,6 +49,24 @@ if (copyBtn && ipText) {
     }
   });
 }
+
+const toTop = document.createElement('button');
+toTop.type = 'button';
+toTop.className = 'to-top';
+toTop.setAttribute('aria-label', 'Retour en haut de page');
+toTop.textContent = '↑';
+document.body.appendChild(toTop);
+
+const updateToTop = () => {
+  toTop.classList.toggle('visible', window.scrollY > 600);
+};
+
+window.addEventListener('scroll', updateToTop, { passive: true });
+updateToTop();
+
+toTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 
 const revealEls = document.querySelectorAll('.reveal');
 
