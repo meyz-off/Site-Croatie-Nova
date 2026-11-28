@@ -81,22 +81,32 @@ function pseudoToEmail(pseudo) {
 async function register(pseudo, password) {
   const clean = pseudo.trim();
   if (clean.length < 3) throw new Error('Le pseudo doit faire au moins 3 caractères.');
-  if (password.length < 6) throw new Error('Le mot de passe doit faire au moins 6 caractères.');
+  if (password.length < 8) throw new Error('Le mot de passe doit faire au moins 8 caractères.');
 
   if (supabaseReady()) {
-    const { data, error } = await sb().auth.signUp({
-      email: pseudoToEmail(clean),
-      password,
-      options: { data: { pseudo: clean } }
+    const { error } = await sb().rpc('register_member', {
+      p_pseudo: clean,
+      p_password: password
     });
     if (error) {
-      if (/already registered/i.test(error.message)) {
+      const msg = error.message || '';
+      if (/PSEUDO_PRIS|already registered/i.test(msg)) {
         throw new Error('Ce pseudo est déjà inscrit. Connecte-toi plutôt.');
       }
-      throw new Error(error.message);
+      if (/MOT_DE_PASSE_COURT/.test(msg)) {
+        throw new Error('Le mot de passe doit faire au moins 8 caractères.');
+      }
+      if (/PSEUDO_INVALIDE/.test(msg)) {
+        throw new Error('Le pseudo doit contenir entre 3 et 20 caractères (lettres, chiffres ou _).');
+      }
+      throw new Error(msg);
     }
-    if (data && data.user && !data.session) {
-      throw new Error('Compte créé, mais le serveur demande une confirmation par email. Dans Supabase : Authentication → Sign In / Providers → Email → désactive "Confirm email" → Save, puis connecte-toi.');
+    const { error: loginError } = await sb().auth.signInWithPassword({
+      email: pseudoToEmail(clean),
+      password
+    });
+    if (loginError) {
+      throw new Error('Compte créé, mais la connexion a échoué. Réessaie de te connecter.');
     }
     return clean;
   }
@@ -151,7 +161,7 @@ async function logout() {
 }
 
 async function changePassword(oldPassword, newPassword) {
-  if (newPassword.length < 6) throw new Error('Le nouveau mot de passe doit faire au moins 6 caractères.');
+  if (newPassword.length < 8) throw new Error('Le nouveau mot de passe doit faire au moins 8 caractères.');
 
   if (supabaseReady()) {
     const pseudo = await currentUser();
